@@ -1,0 +1,4 @@
+previous_outcome,customers,subscribed,subscription_rate_pct,avg_previous_contacts
+success,1373,894,65.11,1.57
+failure,4252,605,14.23,1.17
+nonexistent,35563,3141,8.83,0.0

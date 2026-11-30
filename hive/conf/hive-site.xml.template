@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!-- Minimal Hive 4.0.1: HiveServer2 + embedded metastore (Derby) + warehouse on HDFS -->
+<configuration>
+  <!-- Metastore: embedded Derby database stored on local disk (metadata only, not table data) -->
+  <property><name>javax.jdo.option.ConnectionURL</name>
+            <value>jdbc:derby:;databaseName=@BDT_STACK_HOME@/data/metastore_db;create=true</value></property>
+  <property><name>javax.jdo.option.ConnectionDriverName</name><value>org.apache.derby.jdbc.EmbeddedDriver</value></property>
+  <property><name>hive.metastore.uris</name><value></value></property>
+  <property><name>hive.metastore.schema.verification</name><value>true</value></property>
+  <!-- Keep plain managed tables managed (disable Hive 4 HMS table translation) -->
+  <property><name>metastore.metadata.transformer.class</name><value> </value></property>
+
+  <!-- Warehouse lives on HDFS (path is resolved against fs.defaultFS) -->
+  <property><name>hive.metastore.warehouse.dir</name><value>@HDFS_URI@/user/hive/warehouse</value></property>
+  <property><name>hive.metastore.warehouse.external.dir</name><value>@HDFS_URI@/user/hive/warehouse/external</value></property>
+  <property><name>hive.exec.scratchdir</name><value>@HDFS_URI@/tmp/hive</value></property>
+  <property><name>hive.exec.local.scratchdir</name><value>@BDT_STACK_HOME@/tmp/hive</value></property>
+  <property><name>hive.downloaded.resources.dir</name><value>@BDT_STACK_HOME@/tmp/hive/resources</value></property>
+  <property><name>hive.querylog.location</name><value>@BDT_STACK_HOME@/logs/hive/querylog</value></property>
+  <property><name>hive.server2.logging.operation.log.location</name><value>@BDT_STACK_HOME@/logs/hive/operation_logs</value></property>
+
+  <!-- Execution: classic MapReduce in local mode (no YARN, no Tez) -->
+  <property><name>hive.execution.engine</name><value>mr</value></property>
+  <property><name>hive.exec.mode.local.auto</name><value>true</value></property>
+  <property><name>hive.exec.submitviachild</name><value>false</value></property>
+  <!-- Build map-join hash tables inside HiveServer2: the child-JVM local task fails with an NPE
+       on Hive 4.0.1 + MR (MapredLocalTask.initialize), and in-process avoids an extra JVM anyway. -->
+  <property><name>hive.exec.submit.local.task.via.child</name><value>false</value></property>
+  <!-- CombineHiveInputFormat (the default) ignores skip.header.line.count in MapReduce jobs on
+       Hive 4.0.1, so COUNT(*) included the CSV header row. HiveInputFormat honours it. -->
+  <property><name>hive.input.format</name><value>org.apache.hadoop.hive.ql.io.HiveInputFormat</value></property>
+  <!-- Always scan data instead of answering COUNT(*) from table statistics -->
+  <property><name>hive.compute.query.using.stats</name><value>false</value></property>
+
+  <!-- HiveServer2 -->
+  <property><name>hive.server2.thrift.bind.host</name><value>@HIVE_HOST@</value></property>
+  <property><name>hive.server2.thrift.port</name><value>@HIVE_PORT@</value></property>
+  <property><name>hive.server2.authentication</name><value>NOSASL</value></property>
+  <property><name>hive.server2.enable.doAs</name><value>false</value></property>
+  <property><name>hive.server2.webui.host</name><value>localhost</value></property>
+  <property><name>hive.server2.webui.port</name><value>10002</value></property>
+  <property><name>hive.server2.active.passive.ha.enable</name><value>false</value></property>
+  <property><name>hive.metastore.event.db.notification.api.auth</name><value>false</value></property>
+  <property><name>hive.server2.thrift.min.worker.threads</name><value>2</value></property>
+  <property><name>hive.server2.thrift.max.worker.threads</name><value>20</value></property>
+</configuration>

@@ -1,0 +1,89 @@
+# Dashboard theme: "light" = white / grey / black / yellow, "dark" = near-black / grey / yellow.
+# Switch with the sidebar Appearance control or ⋮ → Settings.
+
+[server]
+headless = true
+enableStaticServing = true      # serves app/static (fonts, logo) at /app/static/...
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "Inter, -apple-system, Segoe UI, sans-serif"
+headingFont = "Space Grotesk, Inter, sans-serif"
+codeFont = "JetBrains Mono, SFMono-Regular, Menlo, monospace"
+baseFontSize = 15
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = false
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontWeight = 650
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter.woff2"
+weight = "400 700"
+
+[[theme.fontFaces]]
+family = "Space Grotesk"
+url = "app/static/fonts/SpaceGrotesk.woff2"
+weight = "500 700"
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/JetBrainsMono.woff2"
+weight = "400 600"
+
+[theme.light]
+base = "light"
+primaryColor = "#111111"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F3F1"
+textColor = "#111111"
+borderColor = "#E2E2DE"
+linkColor = "#111111"
+codeBackgroundColor = "#F5F5F3"
+dataframeHeaderBackgroundColor = "#F3F3F1"
+blueColor = "#4A4A4A"
+blueBackgroundColor = "#F3F3F1"
+yellowColor = "#8A6500"
+yellowBackgroundColor = "#FFF6D6"
+chartCategoricalColors = ["#F2B300", "#1C1C1C", "#9A9A9A"]
+chartSequentialColors = ["#FFF7D6", "#FDECA8", "#F9DD70", "#F5CC38", "#F2B300", "#C99400", "#9E7400", "#755600", "#4D3900", "#2B2000"]
+
+[theme.light.sidebar]
+backgroundColor = "#111111"
+secondaryBackgroundColor = "#1E1E1E"
+textColor = "#EDEDED"
+primaryColor = "#F5C400"
+borderColor = "#2C2C2C"
+linkColor = "#F5C400"
+codeBackgroundColor = "#1E1E1E"
+
+[theme.dark]
+base = "dark"
+primaryColor = "#FFD21F"
+backgroundColor = "#121212"
+secondaryBackgroundColor = "#1C1C1C"
+textColor = "#EDEDED"
+borderColor = "#2A2A2A"
+linkColor = "#FFD21F"
+codeBackgroundColor = "#1A1A1A"
+dataframeHeaderBackgroundColor = "#1C1C1C"
+blueColor = "#B8B8B8"
+blueBackgroundColor = "#1E1E1E"
+yellowColor = "#FFD21F"
+yellowBackgroundColor = "#2A2410"
+chartCategoricalColors = ["#FFD21F", "#7A7A7A", "#E8E8E8"]
+chartSequentialColors = ["#2A2410", "#3E3414", "#574818", "#73601A", "#917A1B", "#B0941C", "#CCAD1D", "#E6C11E", "#FFD21F", "#FFE27A"]
+
+[theme.dark.sidebar]
+backgroundColor = "#0A0A0A"
+secondaryBackgroundColor = "#171717"
+textColor = "#EDEDED"
+primaryColor = "#FFD21F"
+borderColor = "#222222"

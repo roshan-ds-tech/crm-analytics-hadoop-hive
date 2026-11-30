@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-11-29T23:19:55+05:30",
+  "engine": "Apache Hive 4.0.1 r3af4517eb8cfd9407ad34ed78a0b48b57dfaa264 (HiveServer2)",
+  "database": "crm_analytics",
+  "hiveserver2": "localhost:10000",
+  "queries": [
+    {
+      "id": "q01_total_customers",
+      "title": "Total customers and overall subscription rate",
+      "description": "Headline numbers for the whole customer base.",
+      "file": "hive/queries/q01_total_customers.hql",
+      "rows": 1,
+      "seconds": 1.29,
+      "csv": "q01_total_customers.csv"
+    },
+    {
+      "id": "q02_target_distribution",
+      "title": "Target class distribution (term deposit subscription)",
+      "description": "How many customers said yes or no. Shows the class imbalance the model must handle.",
+      "file": "hive/queries/q02_target_distribution.hql",
+      "rows": 2,
+      "seconds": 3.84,
+      "csv": "q02_target_distribution.csv"
+    },
+    {
+      "id": "q03_age_group",
+      "title": "Customers by age group",
+      "description": "Customer count and subscription rate for each age band.",
+      "file": "hive/queries/q03_age_group.hql",
+      "rows": 6,
+      "seconds": 2.57,
+      "csv": "q03_age_group.csv"
+    },
+    {
+      "id": "q04_job",
+      "title": "Customers by job category",
+      "description": "Which occupations are most common and which respond best.",
+      "file": "hive/queries/q04_job.hql",
+      "rows": 12,
+      "seconds": 2.55,
+      "csv": "q04_job.csv"
+    },
+    {
+      "id": "q05_marital",
+      "title": "Customers by marital status",
+      "description": "Note that \"divorced\" in this dataset means divorced or widowed.",
+      "file": "hive/queries/q05_marital.hql",
+      "rows": 4,
+      "seconds": 2.54,
+      "csv": "q05_marital.csv"
+    },
+    {
+      "id": "q06_education",
+      "title": "Customers by education level",
+      "description": "Education level against response rate.",
+      "file": "hive/queries/q06_education.hql",
+      "rows": 8,
+      "seconds": 2.63,
+      "csv": "q06_education.csv"
+    },
+    {
+      "id": "q07_contact_method",
+      "title": "Customers by contact method",
+      "description": "Cellular versus landline telephone contact.",
+      "file": "hive/queries/q07_contact_method.hql",
+      "rows": 2,
+      "seconds": 2.59,
+      "csv": "q07_contact_method.csv"
+    },
+    {
+      "id": "q08_previous_campaign_outcome",
+      "title": "Previous campaign outcome analysis",
+      "description": "Customers who said yes in an earlier campaign are far more likely to say yes again.",
+      "file": "hive/queries/q08_previous_campaign_outcome.hql",
+      "rows": 3,
+      "seconds": 2.54,
+      "csv": "q08_previous_campaign_outcome.csv"
+    },
+    {
+      "id": "q09_contact_frequency",
+      "title": "Behaviour pattern - number of calls in this campaign",
+      "description": "Does calling the same customer more often help? Conversion by contact count.",
+      "file": "hive/queries/q09_contact_frequency.hql",
+      "rows": 6,
+      "seconds": 2.63,
+      "csv": "q09_contact_frequency.csv"
+    },
+    {
+      "id": "q10_monthly_pattern",
+      "title": "Behaviour pattern - contact month",
+      "description": "Campaign volume and conversion by the month of last contact (no Jan/Feb in the data).",
+      "file": "hive/queries/q10_monthly_pattern.hql",
+      "rows": 10,
+      "seconds": 2.64,
+      "csv": "q10_monthly_pattern.csv"
+    },
+    {
+      "id": "q11_financial_segments",
+      "title": "Customer segment comparison - loan profile",
+      "description": "Segments built from housing loan and personal loan status.",
+      "file": "hive/queries/q11_financial_segments.hql",
+      "rows": 5,
+      "seconds": 2.58,
+      "csv": "q11_financial_segments.csv"
+    },
+    {
+      "id": "q12_subscriber_profile",
+      "title": "Customer segment comparison - subscribers vs non-subscribers",
+      "description": "Average profile of each outcome group.",
+      "file": "hive/queries/q12_subscriber_profile.hql",
+      "rows": 2,
+      "seconds": 1.3,
+      "csv": "q12_subscriber_profile.csv"
+    },
+    {
+      "id": "q13_age_job_segments",
+      "title": "Customer segment comparison - top segments by age group and job",
+      "description": "Segments with at least 200 customers, ranked by conversion (window function RANK).",
+      "file": "hive/queries/q13_age_job_segments.hql",
+      "rows": 15,
+      "seconds": 3.87,
+      "csv": "q13_age_job_segments.csv"
+    },
+    {
+      "id": "q14_data_quality",
+      "title": "Data quality - \"unknown\" values per categorical column",
+      "description": "The dataset codes missing categorical values as \"unknown\" (there are no NULLs).",
+      "file": "hive/queries/q14_data_quality.hql",
+      "rows": 6,
+      "seconds": 10.94,
+      "csv": "q14_data_quality.csv"
+    },
+    {
+      "id": "q15_numeric_summary",
+      "title": "Numeric column statistics",
+      "description": "Minimum, maximum, mean, standard deviation and approximate median from Hive.",
+      "file": "hive/queries/q15_numeric_summary.hql",
+      "rows": 9,
+      "seconds": 17.16,
+      "csv": "q15_numeric_summary.csv"
+    }
+  ]
+}

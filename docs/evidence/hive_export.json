@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-11-29T23:19:59+05:30",
+  "exports": {
+    "customer_ml_features": {
+      "rows": 41176,
+      "columns": [
+        "customer_id",
+        "age",
+        "job",
+        "marital",
+        "education",
+        "credit_default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "campaign",
+        "previously_contacted",
+        "previous",
+        "poutcome",
+        "emp_var_rate",
+        "cons_price_idx",
+        "cons_conf_idx",
+        "euribor3m",
+        "nr_employed",
+        "subscribed"
+      ],
+      "seconds": 1.69,
+      "file": "data/processed/customer_ml_dataset_from_hive.csv"
+    },
+    "customer_data": {
+      "rows": 41188,
+      "columns": [
+        "customer_id",
+        "age",
+        "age_group",
+        "job",
+        "marital",
+        "education",
+        "credit_default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "duration",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome",
+        "emp_var_rate",
+        "cons_price_idx",
+        "cons_conf_idx",
+        "euribor3m",
+        "nr_employed",
+        "y",
+        "subscribed"
+      ],
+      "seconds": 1.67,
+      "file": "data/processed/customer_data_from_hive.csv"
+    }
+  }
+}

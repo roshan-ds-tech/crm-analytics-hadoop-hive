@@ -1,0 +1,67 @@
+[1;34m[23:18:34][0m Step 1/6  Collect + validate dataset
+[1;32m  ✔[0m dataset valid
+[1;34m[23:18:34][0m Step 2/6  Store raw data in HDFS
+1. Creating HDFS directories under /crm_project
+2. Uploading bank-additional-full.csv -> hdfs:///crm_project/raw/customer_data
+3. Verifying the uploaded file
+
+   OK: 41,189 lines / 5,834,924 bytes stored in HDFS
+  evidence -> docs/evidence/hdfs_upload.json
+  evidence -> docs/evidence/hdfs_listing.txt
+[1;34m[23:18:41][0m Step 3/6  Build Hive tables (HiveQL)
+Running hive/schema/01_create_database.hql
+Running hive/schema/02_customer_raw_external.hql
+Running hive/schema/03_customer_data_orc.hql
+Running hive/schema/04_customer_ml_features.hql
+  hive_version: 4.0.1 r3af4517eb8cfd9407ad34ed78a0b48b57dfaa264
+  database_exists: True
+  tables: ['customer_data', 'customer_ml_features', 'customer_predictions', 'customer_raw']
+  row_counts: {'customer_raw': {'rows': 41188, 'seconds': 1.3}, 'customer_data': {'rows': 41188, 'seconds': 1.33}, 'customer_ml_features': {'rows': 41176, 'seconds': 1.3}}
+  row_count_matches_source: True
+  all_tables_on_hdfs: True
+  customer_raw: EXTERNAL_TABLE @ hdfs://localhost:9000/crm_project/raw/customer_data
+  customer_data: MANAGED_TABLE @ hdfs://localhost:9000/user/hive/warehouse/crm_analytics.db/customer_data
+  customer_ml_features: MANAGED_TABLE @ hdfs://localhost:9000/user/hive/warehouse/crm_analytics.db/customer_ml_features
+  evidence -> docs/evidence/hive_tables.json
+[1;34m[23:18:53][0m Step 4/6  Run HiveQL analytics
+  q01_total_customers                  1 rows    1.29s  Total customers and overall subscription rate
+  q02_target_distribution              2 rows    3.84s  Target class distribution (term deposit subscription)
+  q03_age_group                        6 rows    2.57s  Customers by age group
+  q04_job                             12 rows    2.55s  Customers by job category
+  q05_marital                          4 rows    2.54s  Customers by marital status
+  q06_education                        8 rows    2.63s  Customers by education level
+  q07_contact_method                   2 rows    2.59s  Customers by contact method
+  q08_previous_campaign_outcome        3 rows    2.54s  Previous campaign outcome analysis
+  q09_contact_frequency                6 rows    2.63s  Behaviour pattern - number of calls in this campaign
+  q10_monthly_pattern                 10 rows    2.64s  Behaviour pattern - contact month
+  q11_financial_segments               5 rows    2.58s  Customer segment comparison - loan profile
+  q12_subscriber_profile               2 rows    1.30s  Customer segment comparison - subscribers vs non-subscribers
+  q13_age_job_segments                15 rows    3.87s  Customer segment comparison - top segments by age group and job
+  q14_data_quality                     6 rows   10.94s  Data quality - "unknown" values per categorical column
+  q15_numeric_summary                  9 rows   17.16s  Numeric column statistics
+  evidence -> docs/evidence/hive_analytics_run.json
+[1;34m[23:19:55][0m Step 5/6  Export ML dataset from Hive
+  crm_analytics.customer_ml_features: 41,176 rows x 21 cols in 1.7s -> data/processed/customer_ml_dataset_from_hive.csv
+  crm_analytics.customer_data: 41,188 rows x 24 cols in 1.7s -> data/processed/customer_data_from_hive.csv
+  evidence -> docs/evidence/hive_export.json
+[1;34m[23:19:59][0m Step 6/6  Train + evaluate models
+Dataset from Hive: 41,176 rows | train 32,940 | test 8,236 | positive rate train 11.266%, test 11.268%
+  Logistic Regression  CV AP 0.451±0.014 AUC 0.790 | thr 0.20 | test F1 0.508 AUC 0.801 | 1.9s
+  Decision Tree        CV AP 0.428±0.013 AUC 0.780 | thr 0.20 | test F1 0.518 AUC 0.808 | 1.3s
+  Random Forest        CV AP 0.467±0.015 AUC 0.799 | thr 0.22 | test F1 0.527 AUC 0.811 | 7.7s
+Selected model: Random Forest (highest CV average precision)
+Computing permutation importance on the test set ...
+Saved models/crm_subscription_model.joblib and model_report.json (13.8s)
+[1;34m[23:20:14][0m Power BI export
+  fact_customers.csv: 41,188 rows
+score_band  customers  actual_subscription_rate_pct
+     0-10%       6496                          4.73
+    10-20%        534                         11.80
+    20-40%        688                         35.61
+    40-60%        320                         52.81
+   60-100%        198                         72.73
+  evidence -> docs/evidence/powerbi_export.json
+  20 CSV files in data/exports/powerbi
+[1;32m  ✔[0m Pipeline finished in 106s
+Peak RSS (MB): NameNode 110, DataNode 106, HiveServer2 1156, Python 348, total 1413
+Samples written to docs/evidence/memory_profile.csv

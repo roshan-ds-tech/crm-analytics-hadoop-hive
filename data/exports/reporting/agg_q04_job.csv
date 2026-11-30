@@ -1,0 +1,13 @@
+job,customers,subscribed,subscription_rate_pct,avg_age
+admin.,10422,1352,12.97,38.2
+blue-collar,9254,638,6.89,39.6
+technician,6743,730,10.83,38.5
+services,3969,323,8.14,37.9
+management,2924,328,11.22,42.4
+retired,1720,434,25.23,62.0
+entrepreneur,1456,124,8.52,41.7
+self-employed,1421,149,10.49,39.9
+housemaid,1060,106,10.0,45.5
+unemployed,1014,144,14.2,39.7
+student,875,275,31.43,25.9
+unknown,330,37,11.21,45.6

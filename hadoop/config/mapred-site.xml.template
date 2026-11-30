@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<configuration>
+  <!-- No YARN: Hive's MapReduce jobs run in the local job runner inside HiveServer2,
+       while reading and writing data on HDFS. Saves ~1.5 GB RAM (ResourceManager + NodeManager). -->
+  <property><name>mapreduce.framework.name</name><value>local</value></property>
+</configuration>

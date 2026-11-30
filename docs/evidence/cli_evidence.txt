@@ -1,0 +1,102 @@
+### hdfs dfsadmin -report (excerpt)
+Configured Capacity: 494332366848 (460.38 GB)
+Present Capacity: 294122373120 (273.92 GB)
+DFS Remaining: 294113861632 (273.91 GB)
+DFS Used: 8511488 (8.12 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+
+### hdfs dfs -ls -R /crm_project /user/hive/warehouse
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:04 /crm_project/exports
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:20 /crm_project/exports/customer_predictions
+-rw-r--r--   1 dhinakarans supergroup    1912816 2026-11-29 23:20 /crm_project/exports/customer_predictions/customer_predictions.csv
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:00 /crm_project/raw
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:18 /crm_project/raw/customer_data
+-rw-r--r--   1 dhinakarans supergroup    5834924 2026-11-29 23:18 /crm_project/raw/customer_data/bank-additional-full.csv
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:18 /user/hive/warehouse/crm_analytics.db
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:18 /user/hive/warehouse/crm_analytics.db/customer_data
+-rw-r--r--   1 dhinakarans supergroup     246528 2026-11-29 23:18 /user/hive/warehouse/crm_analytics.db/customer_data/000000_0
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:18 /user/hive/warehouse/crm_analytics.db/customer_ml_features
+-rw-r--r--   1 dhinakarans supergroup     424536 2026-11-29 23:18 /user/hive/warehouse/crm_analytics.db/customer_ml_features/000000_0
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:00 /user/hive/warehouse/external
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:18 /user/hive/warehouse/external/crm_analytics.db
+
+### hdfs dfs -du -h /user/hive/warehouse/crm_analytics.db
+240.8 K  240.8 K  /user/hive/warehouse/crm_analytics.db/customer_data
+414.6 K  414.6 K  /user/hive/warehouse/crm_analytics.db/customer_ml_features
+
+### beeline: SHOW TABLES + DESCRIBE FORMATTED customer_data (excerpt)
++-----------------------+
+|       tab_name        |
++-----------------------+
+| customer_data         |
+| customer_ml_features  |
+| customer_predictions  |
+| customer_raw          |
++-----------------------+
++-------------------------------+----------------------------------------------------+----------------------------------------------------+
+|           col_name            |                     data_type                      |                      comment                       |
++-------------------------------+----------------------------------------------------+----------------------------------------------------+
+| customer_id                   | int                                                |                                                    |
+| age                           | int                                                |                                                    |
+| age_group                     | string                                             |                                                    |
+| job                           | string                                             |                                                    |
+| marital                       | string                                             |                                                    |
+| education                     | string                                             |                                                    |
+| credit_default                | string                                             |                                                    |
+| housing                       | string                                             |                                                    |
+| loan                          | string                                             |                                                    |
+| contact                       | string                                             |                                                    |
+| month                         | string                                             |                                                    |
+| day_of_week                   | string                                             |                                                    |
+| duration                      | int                                                |                                                    |
+| campaign                      | int                                                |                                                    |
+| pdays                         | int                                                |                                                    |
+| previous                      | int                                                |                                                    |
+| poutcome                      | string                                             |                                                    |
+| emp_var_rate                  | double                                             |                                                    |
+| cons_price_idx                | double                                             |                                                    |
+| cons_conf_idx                 | double                                             |                                                    |
+| euribor3m                     | double                                             |                                                    |
+| nr_employed                   | double                                             |                                                    |
+| y                             | string                                             |                                                    |
+| subscribed                    | int                                                |                                                    |
+|                               | NULL                                               | NULL                                               |
+| # Detailed Table Information  | NULL                                               | NULL                                               |
+| Database:                     | crm_analytics                                      | NULL                                               |
+| OwnerType:                    | USER                                               | NULL                                               |
+| Owner:                        | dhinakarans                                        | NULL                                               |
+| CreateTime:                   | Sun Nov 29 23:18:45 IST 2026                       | NULL                                               |
+| LastAccessTime:               | UNKNOWN                                            | NULL                                               |
+| Retention:                    | 0                                                  | NULL                                               |
+| Location:                     | hdfs://localhost:9000/user/hive/warehouse/crm_analytics.db/customer_data | NULL                                               |
+| Table Type:                   | MANAGED_TABLE                                      | NULL                                               |
+| Table Parameters:             | NULL                                               | NULL                                               |
+|                               | COLUMN_STATS_ACCURATE                              | {\"BASIC_STATS\":\"true\",\"COLUMN_STATS\":{\"age\":\"true\",\"age_group\":\"true\",\"campaign\":\"true\",\"cons_conf_idx\":\"true\",\"cons_price_idx\":\"true\",\"contact\":\"true\",\"credit_default\":\"true\",\"customer_id\":\"true\",\"day_of_week\":\"true\",\"duration\":\"true\",\"education\":\"true\",\"emp_var_rate\":\"true\",\"euribor3m\":\"true\",\"housing\":\"true\",\"job\":\"true\",\"loan\":\"true\",\"marital\":\"true\",\"month\":\"true\",\"nr_employed\":\"true\",\"pdays\":\"true\",\"poutcome\":\"true\",\"previous\":\"true\",\"subscribed\":\"true\",\"y\":\"true\"}} |
+|                               | bucketing_version                                  | 2                                                  |
+|                               | numFiles                                           | 1                                                  |
+|                               | numRows                                            | 41188                                              |
+|                               | orc.compress                                       | ZLIB                                               |
+|                               | rawDataSize                                        | 47077884                                           |
+|                               | totalSize                                          | 246528                                             |
+|                               | transient_lastDdlTime                              | 1795974525                                         |
+|                               | NULL                                               | NULL                                               |
+| # Storage Information         | NULL                                               | NULL                                               |
+| SerDe Library:                | org.apache.hadoop.hive.ql.io.orc.OrcSerde          | NULL                                               |
+| InputFormat:                  | org.apache.hadoop.hive.ql.io.orc.OrcInputFormat    | NULL                                               |
+| OutputFormat:                 | org.apache.hadoop.hive.ql.io.orc.OrcOutputFormat   | NULL                                               |
+| Compressed:                   | No                                                 | NULL                                               |

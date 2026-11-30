@@ -1,0 +1,30 @@
+column,description
+age,Customer age in years
+job,Type of job
+marital,Marital status (divorced includes widowed)
+education,Education level
+credit_default,Has credit in default?
+housing,Has a housing loan?
+loan,Has a personal loan?
+contact,Contact communication type
+month,Month of the contact
+day_of_week,Weekday of the contact
+campaign,Number of contacts in this campaign (including this one)
+previous,Number of contacts before this campaign
+previously_contacted,1 if contacted in an earlier campaign (derived in Hive from pdays != 999)
+poutcome,Outcome of the previous campaign
+emp_var_rate,Employment variation rate (quarterly economic indicator)
+cons_price_idx,Consumer price index (monthly)
+cons_conf_idx,Consumer confidence index (monthly)
+euribor3m,Euribor 3-month rate (daily)
+nr_employed,"Number of employees in the economy, thousands (quarterly)"
+customer_id,Row number in the source file (assigned in Hive)
+age_group,Age band computed in Hive
+duration,Last call duration in seconds (analytics only; excluded from the model because it leaks the outcome)
+pdays,Days since previous campaign contact (999 = never)
+y,Subscribed to a term deposit (yes/no) - actual outcome
+subscribed,1 if y = yes
+predicted_probability,Model-estimated probability of yes
+predicted_subscribed,1 if probability >= decision threshold
+model_split,Whether the score is held-out (test) or in-sample (train)
+score_band,Predicted probability band

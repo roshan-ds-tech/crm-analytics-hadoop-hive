@@ -1,0 +1,21 @@
+# Normalise line endings so the project works when cloned on Windows, macOS, Linux or WSL.
+* text=auto
+
+# Bash scripts and files sourced or parsed by bash must keep LF (CRLF breaks them in WSL/Linux).
+*.sh            text eol=lf
+*.template      text eol=lf
+*.hql           text eol=lf
+.env.example    text eol=lf
+*.py            text eol=lf
+*.toml          text eol=lf
+
+# Windows scripts use CRLF.
+*.ps1           text eol=crlf
+*.cmd           text eol=crlf
+
+# Data and binaries: never convert.
+*.csv           -text
+*.joblib        binary
+*.woff2         binary
+*.png           binary
+*.svg           text eol=lf

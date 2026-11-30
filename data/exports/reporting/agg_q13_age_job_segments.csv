@@ -1,0 +1,16 @@
+age_group,job,customers,subscription_rate_pct,conversion_rank
+6. 65+,retired,560,47.14,1
+1. Under 25,student,378,37.83,2
+2. 25-34,student,433,27.94,3
+5. 55-64,retired,877,17.1,4
+5. 55-64,admin.,633,17.06,5
+2. 25-34,unemployed,327,16.21,6
+2. 25-34,admin.,4260,14.32,7
+5. 55-64,management,343,13.41,8
+5. 55-64,technician,380,12.37,9
+2. 25-34,technician,2600,12.27,10
+2. 25-34,self-employed,476,12.18,11
+4. 45-54,admin.,1922,12.17,12
+4. 45-54,unemployed,241,11.2,13
+2. 25-34,management,679,11.19,14
+3. 35-44,management,1048,11.16,15

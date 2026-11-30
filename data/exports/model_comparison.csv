@@ -1,0 +1,4 @@
+model,selected,params,decision_threshold,cv_average_precision,cv_roc_auc,cv_accuracy,cv_f1,cv_precision,cv_recall,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc,test_average_precision,test_tn,test_fp,test_fn,test_tp
+Logistic Regression,False,"{""C"": 1.0}",0.2,0.4515,0.7898,0.8998,0.3403,0.6604,0.2293,0.872,0.4481,0.5862,0.5079,0.8006,0.4534,6638,670,384,544
+Decision Tree,False,"{""max_depth"": 8, ""min_samples_leaf"": 50}",0.2,0.4283,0.7799,0.8983,0.3505,0.6292,0.2441,0.8748,0.4575,0.5981,0.5184,0.808,0.4712,6650,658,373,555
+Random Forest,True,"{""max_depth"": 12, ""min_samples_leaf"": 5}",0.22,0.4673,0.7992,0.9005,0.3521,0.6618,0.2401,0.8796,0.4726,0.5959,0.5272,0.8113,0.4854,6691,617,375,553

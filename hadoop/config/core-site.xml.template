@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- Single-node HDFS. Rendered by scripts/setup.sh into $BDT_STACK_HOME/conf/hadoop -->
+<configuration>
+  <property><name>fs.defaultFS</name><value>@HDFS_URI@</value></property>
+  <property><name>hadoop.tmp.dir</name><value>@BDT_STACK_HOME@/data/hadoop-tmp</value></property>
+  <!-- HiveServer2 runs as the same OS user; allow it to act on behalf of that user -->
+  <property><name>hadoop.proxyuser.@USER@.hosts</name><value>*</value></property>
+  <property><name>hadoop.proxyuser.@USER@.groups</name><value>*</value></property>
+</configuration>

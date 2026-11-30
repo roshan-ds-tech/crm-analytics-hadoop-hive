@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-29T23:18:40+05:30",
+  "hdfs_uri": "hdfs://localhost:9000/crm_project/raw/customer_data/bank-additional-full.csv",
+  "local_bytes": 5834924,
+  "hdfs_bytes": 5834924,
+  "local_lines": 41189,
+  "hdfs_lines": 41189,
+  "size_match": true,
+  "line_count_match": true,
+  "directory_count": {
+    "directories": 5,
+    "files": 2,
+    "bytes": 7747740
+  },
+  "first_lines_read_from_hdfs": [
+    "\"age\";\"job\";\"marital\";\"education\";\"default\";\"housing\";\"loan\";\"contact\";\"month\";\"day_of_week\";\"duration\";\"campaign\";\"pdays\";\"previous\";\"poutcome\";\"emp.var.rate\";\"cons.price.idx\";\"cons.conf.idx\";\"euribor3m\";\"nr.employed\";\"y\"",
+    "56;\"housemaid\";\"married\";\"basic.4y\";\"no\";\"no\";\"no\";\"telephone\";\"may\";\"mon\";261;1;999;0;\"nonexistent\";1.1;93.994;-36.4;4.857;5191;\"no\"",
+    "57;\"services\";\"married\";\"high.school\";\"unknown\";\"no\";\"no\";\"telephone\";\"may\";\"mon\";149;1;999;0;\"nonexistent\";1.1;93.994;-36.4;4.857;5191;\"no\""
+  ]
+}

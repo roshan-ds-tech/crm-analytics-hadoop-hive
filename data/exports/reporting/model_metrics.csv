@@ -1,0 +1,52 @@
+model,selected,dataset,metric,value
+Logistic Regression,False,cross-validation (train),average_precision,0.4515
+Logistic Regression,False,cross-validation (train),roc_auc,0.7898
+Logistic Regression,False,cross-validation (train),accuracy,0.8998
+Logistic Regression,False,cross-validation (train),f1,0.3403
+Logistic Regression,False,cross-validation (train),precision,0.6604
+Logistic Regression,False,cross-validation (train),recall,0.2293
+Logistic Regression,False,test,threshold,0.2
+Logistic Regression,False,test,accuracy,0.872
+Logistic Regression,False,test,precision,0.4481
+Logistic Regression,False,test,recall,0.5862
+Logistic Regression,False,test,f1,0.5079
+Logistic Regression,False,test,roc_auc,0.8006
+Logistic Regression,False,test,average_precision,0.4534
+Logistic Regression,False,test,cm_tn,6638.0
+Logistic Regression,False,test,cm_fp,670.0
+Logistic Regression,False,test,cm_fn,384.0
+Logistic Regression,False,test,cm_tp,544.0
+Decision Tree,False,cross-validation (train),average_precision,0.4283
+Decision Tree,False,cross-validation (train),roc_auc,0.7799
+Decision Tree,False,cross-validation (train),accuracy,0.8983
+Decision Tree,False,cross-validation (train),f1,0.3505
+Decision Tree,False,cross-validation (train),precision,0.6292
+Decision Tree,False,cross-validation (train),recall,0.2441
+Decision Tree,False,test,threshold,0.2
+Decision Tree,False,test,accuracy,0.8748
+Decision Tree,False,test,precision,0.4575
+Decision Tree,False,test,recall,0.5981
+Decision Tree,False,test,f1,0.5184
+Decision Tree,False,test,roc_auc,0.808
+Decision Tree,False,test,average_precision,0.4712
+Decision Tree,False,test,cm_tn,6650.0
+Decision Tree,False,test,cm_fp,658.0
+Decision Tree,False,test,cm_fn,373.0
+Decision Tree,False,test,cm_tp,555.0
+Random Forest,True,cross-validation (train),average_precision,0.4673
+Random Forest,True,cross-validation (train),roc_auc,0.7992
+Random Forest,True,cross-validation (train),accuracy,0.9005
+Random Forest,True,cross-validation (train),f1,0.3521
+Random Forest,True,cross-validation (train),precision,0.6618
+Random Forest,True,cross-validation (train),recall,0.2401
+Random Forest,True,test,threshold,0.22
+Random Forest,True,test,accuracy,0.8796
+Random Forest,True,test,precision,0.4726
+Random Forest,True,test,recall,0.5959
+Random Forest,True,test,f1,0.5272
+Random Forest,True,test,roc_auc,0.8113
+Random Forest,True,test,average_precision,0.4854
+Random Forest,True,test,cm_tn,6691.0
+Random Forest,True,test,cm_fp,617.0
+Random Forest,True,test,cm_fn,375.0
+Random Forest,True,test,cm_tp,553.0

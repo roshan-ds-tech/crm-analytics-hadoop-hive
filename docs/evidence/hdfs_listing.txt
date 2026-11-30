@@ -1,0 +1,51 @@
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:04 hdfs://localhost:9000/crm_project/exports
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:18 hdfs://localhost:9000/crm_project/exports/customer_predictions
+-rw-r--r--   1 dhinakarans supergroup    1912816 2026-11-29 23:18 hdfs://localhost:9000/crm_project/exports/customer_predictions/customer_predictions.csv
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:00 hdfs://localhost:9000/crm_project/raw
+drwxr-xr-x   - dhinakarans supergroup          0 2026-11-29 23:18 hdfs://localhost:9000/crm_project/raw/customer_data
+-rw-r--r--   1 dhinakarans supergroup    5834924 2026-11-29 23:18 hdfs://localhost:9000/crm_project/raw/customer_data/bank-additional-full.csv
+
+FSCK started by dhinakarans (auth:SIMPLE) from /127.0.0.1 for path /crm_project/raw/customer_data/bank-additional-full.csv at Sun Nov 29 23:18:41 IST 2026
+
+/crm_project/raw/customer_data/bank-additional-full.csv 5834924 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-662701133-192.168.0.7-1795972876509:blk_1073742003_1179 len=5834924 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-9b86439c-5e55-4ec9-a289-87e5400310eb,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	5834924 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 5834924 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Nov 29 23:18:41 IST 2026 in 4 milliseconds
+
+
+The filesystem under path '/crm_project/raw/customer_data/bank-additional-full.csv' is HEALTHY

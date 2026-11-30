@@ -1,0 +1,142 @@
+{
+  "timestamp": "2026-11-29T23:18:53+05:30",
+  "hive_version": "4.0.1 r3af4517eb8cfd9407ad34ed78a0b48b57dfaa264",
+  "database_exists": true,
+  "tables": [
+    "customer_data",
+    "customer_ml_features",
+    "customer_predictions",
+    "customer_raw"
+  ],
+  "row_counts": {
+    "customer_raw": {
+      "rows": 41188,
+      "seconds": 1.3
+    },
+    "customer_data": {
+      "rows": 41188,
+      "seconds": 1.33
+    },
+    "customer_ml_features": {
+      "rows": 41176,
+      "seconds": 1.3
+    }
+  },
+  "storage": {
+    "customer_raw": {
+      "location": "hdfs://localhost:9000/crm_project/raw/customer_data",
+      "table_type": "EXTERNAL_TABLE",
+      "input_format": "org.apache.hadoop.mapred.TextInputFormat"
+    },
+    "customer_data": {
+      "location": "hdfs://localhost:9000/user/hive/warehouse/crm_analytics.db/customer_data",
+      "table_type": "MANAGED_TABLE",
+      "input_format": "org.apache.hadoop.hive.ql.io.orc.OrcInputFormat"
+    },
+    "customer_ml_features": {
+      "location": "hdfs://localhost:9000/user/hive/warehouse/crm_analytics.db/customer_ml_features",
+      "table_type": "MANAGED_TABLE",
+      "input_format": "org.apache.hadoop.hive.ql.io.orc.OrcInputFormat"
+    }
+  },
+  "customer_data_schema": [
+    [
+      "customer_id",
+      "int"
+    ],
+    [
+      "age",
+      "int"
+    ],
+    [
+      "age_group",
+      "string"
+    ],
+    [
+      "job",
+      "string"
+    ],
+    [
+      "marital",
+      "string"
+    ],
+    [
+      "education",
+      "string"
+    ],
+    [
+      "credit_default",
+      "string"
+    ],
+    [
+      "housing",
+      "string"
+    ],
+    [
+      "loan",
+      "string"
+    ],
+    [
+      "contact",
+      "string"
+    ],
+    [
+      "month",
+      "string"
+    ],
+    [
+      "day_of_week",
+      "string"
+    ],
+    [
+      "duration",
+      "int"
+    ],
+    [
+      "campaign",
+      "int"
+    ],
+    [
+      "pdays",
+      "int"
+    ],
+    [
+      "previous",
+      "int"
+    ],
+    [
+      "poutcome",
+      "string"
+    ],
+    [
+      "emp_var_rate",
+      "double"
+    ],
+    [
+      "cons_price_idx",
+      "double"
+    ],
+    [
+      "cons_conf_idx",
+      "double"
+    ],
+    [
+      "euribor3m",
+      "double"
+    ],
+    [
+      "nr_employed",
+      "double"
+    ],
+    [
+      "y",
+      "string"
+    ],
+    [
+      "subscribed",
+      "int"
+    ]
+  ],
+  "row_count_matches_source": true,
+  "all_tables_on_hdfs": true
+}

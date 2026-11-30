@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-11-29T23:20:15+05:30",
+  "files": [
+    "agg_q01_total_customers.csv",
+    "agg_q02_target_distribution.csv",
+    "agg_q03_age_group.csv",
+    "agg_q04_job.csv",
+    "agg_q05_marital.csv",
+    "agg_q06_education.csv",
+    "agg_q07_contact_method.csv",
+    "agg_q08_previous_campaign_outcome.csv",
+    "agg_q09_contact_frequency.csv",
+    "agg_q10_monthly_pattern.csv",
+    "agg_q11_financial_segments.csv",
+    "agg_q12_subscriber_profile.csv",
+    "agg_q13_age_job_segments.csv",
+    "agg_q14_data_quality.csv",
+    "agg_q15_numeric_summary.csv",
+    "agg_q16_score_band_validation.csv",
+    "data_dictionary.csv",
+    "fact_customers.csv",
+    "feature_importance.csv",
+    "model_metrics.csv"
+  ],
+  "write_back": {
+    "hdfs_path": "hdfs://localhost:9000/crm_project/exports/customer_predictions",
+    "hive_table": "crm_analytics.customer_predictions",
+    "score_band_check": [
+      {
+        "score_band": "0-10%",
+        "customers": 6496,
+        "actual_subscription_rate_pct": 4.73
+      },
+      {
+        "score_band": "10-20%",
+        "customers": 534,
+        "actual_subscription_rate_pct": 11.8
+      },
+      {
+        "score_band": "20-40%",
+        "customers": 688,
+        "actual_subscription_rate_pct": 35.61
+      },
+      {
+        "score_band": "40-60%",
+        "customers": 320,
+        "actual_subscription_rate_pct": 52.81
+      },
+      {
+        "score_band": "60-100%",
+        "customers": 198,
+        "actual_subscription_rate_pct": 72.73
+      }
+    ]
+  }
+}
