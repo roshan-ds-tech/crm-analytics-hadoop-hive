@@ -51,8 +51,8 @@ node --version          # v22.22 or newer
 ### 2. Clone and set up
 
 ```powershell
-git clone https://github.com/roshan-ds-tech/BDT_likitha.git
-cd BDT_likitha
+git clone https://github.com/roshan-ds-tech/crm-analytics-hadoop-hive.git
+cd crm-analytics-hadoop-hive
 scripts\windows\setup.cmd
 ```
 
@@ -123,8 +123,8 @@ brew install git python@3.12 node
 ### B3. Clone, set up, run (WSL2 Ubuntu, macOS or Linux)
 
 ```bash
-git clone https://github.com/roshan-ds-tech/BDT_likitha.git
-cd BDT_likitha
+git clone https://github.com/roshan-ds-tech/crm-analytics-hadoop-hive.git
+cd crm-analytics-hadoop-hive
 ./scripts/setup.sh                     # JDK 8 + Hadoop 3.3.6 + Hive 4.0.1 into ~/bdt-stack (no root),
                                        # Python venv, React build, dataset   (~1.2 GB download, once)
 ./scripts/start.sh --services-only     # start HDFS (NameNode + DataNode) and HiveServer2 (~15 s)
